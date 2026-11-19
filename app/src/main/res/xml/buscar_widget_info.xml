@@ -1,23 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Metadados do widget.
-    - minWidth/minHeight: tamanho mínimo da pílula.
-    - targetCellWidth/Height (API 31+): ocupa 3x1 células por padrão.
-    - resizeMode horizontal: o usuário pode alargar a pílula.
-    - description (API 31+): texto na gaveta de widgets.
-    - updatePeriodMillis=0: não precisa atualizar sozinho; só o clique importa.
+    AuraSearch 2.0 — barra de busca. Tamanhos de referência do Design Kit:
+    Compacto 200x40, Pequeno 240x48, Médio 280x56, Grande 320x72 (dp).
+    Padrão: Médio (280x56). Redimensionável nos dois eixos.
 -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/widget_description"
-    android:initialLayout="@layout/widget_buscar"
-    android:minWidth="110dp"
-    android:minHeight="40dp"
-    android:maxResizeWidth="250dp"
-    android:maxResizeHeight="60dp"
+    android:initialLayout="@layout/widget_aura"
+    android:previewLayout="@layout/widget_aura"
     android:previewImage="@mipmap/ic_launcher"
-    android:previewLayout="@layout/widget_buscar"
-    android:resizeMode="horizontal"
-    android:targetCellWidth="3"
+    android:minWidth="200dp"
+    android:minHeight="40dp"
+    android:minResizeWidth="180dp"
+    android:minResizeHeight="40dp"
+    android:maxResizeWidth="360dp"
+    android:maxResizeHeight="80dp"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
     android:targetCellHeight="1"
     android:updatePeriodMillis="0"
     android:widgetCategory="home_screen" />

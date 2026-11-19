@@ -41,14 +41,17 @@ object SearchConfig {
             .apply()
     }
 
-    /** Estilo visual do widget escolhido pelo usuário. */
+    /** Perfil visual do widget escolhido pelo usuário (AuraSearch 2.0). */
     fun getWidgetStyle(context: Context): WidgetStyle {
-        // Padrão SOLID_LIGHT: pílula branca quase opaca com lupa/texto escuros.
-        // O vidro translúcido (GLASS_LIGHT) ficava invisível sobre papéis de
-        // parede claros — no Android 15 o launcher não garante blur atrás do
-        // widget, então o padrão precisa ter contraste próprio.
-        val name = prefs(context).getString(KEY_WIDGET_STYLE, WidgetStyle.SOLID_LIGHT.name)
-        return runCatching { WidgetStyle.valueOf(name!!) }.getOrDefault(WidgetStyle.SOLID_LIGHT)
+        val saved = prefs(context).getString(KEY_WIDGET_STYLE, null)
+            ?: return WidgetStyle.default()
+        // Nomes antigos (v1.3.1) migram para o perfil equivalente.
+        val migrated = when (saved) {
+            "SOLID_LIGHT", "GLASS_LIGHT", "FROSTED", "WHITE" -> "PURE_WHITE"
+            else -> saved
+        }
+        return runCatching { WidgetStyle.valueOf(migrated) }
+            .getOrDefault(WidgetStyle.default())
     }
 
     /** Salva o estilo visual escolhido. */

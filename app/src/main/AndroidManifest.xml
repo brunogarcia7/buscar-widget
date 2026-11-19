@@ -29,6 +29,14 @@
         <intent>
             <action android:name="android.intent.action.ASSIST" />
         </intent>
+        <!-- Busca de apps do launcher (gaveta "Pesquisar apps") -->
+        <intent>
+            <action android:name="android.intent.action.ALL_APPS" />
+        </intent>
+        <!-- Reconhecimento de voz (busca por voz) -->
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
         <!-- Apps de busca especiais por pacote, para sempre aparecerem. -->
         <package android:name="com.google.android.googlequicksearchbox" />
         <package android:name="rk.android.app.pixelsearch" />
@@ -105,6 +113,14 @@
             android:exported="false"
             android:excludeFromRecents="true"
             android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.BuscarWidget.Transparent" />
+
+        <!-- Busca por voz (microfone do widget). Transparente, sem recentes. -->
+        <activity
+            android:name=".VoiceSearchActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
             android:taskAffinity=""
             android:theme="@style/Theme.BuscarWidget.Transparent" />
 

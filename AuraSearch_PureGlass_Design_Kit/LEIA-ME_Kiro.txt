@@ -1,0 +1,47 @@
+# AuraSearch 2.0 — Pure Glass Design Kit
+
+Este pacote contém referências visuais PNG para orientar a implementação do AuraSearch 2.0 no Kiro.
+
+## Conteúdo
+- `00_AuraSearch_Visual_Reference.png`: prancha geral de referência.
+- `01_Search_Bar_States.png`: barra de pesquisa em diferentes proporções.
+- `02_Icon_Only_States.png`: referências do modo somente lupa.
+- `03_App_Shortcuts.png`: referências visuais dos atalhos.
+- `04_Appearance_Profiles.png`: perfis Pure White, Frosted Glass, Silver Premium e Icon Only.
+- `05_Controls_And_Backgrounds.png`: referências de controles, fundos e efeitos.
+
+## Dimensões de implementação recomendadas
+
+As dimensões abaixo são medidas em **dp**, não dimensões fixas em pixels. O Android converte dp para pixels conforme a densidade do dispositivo.
+
+### Widgets de pesquisa — tamanho visual de referência
+- Compacto: 200 × 40 dp
+- Pequeno: 240 × 48 dp
+- Médio: 280 × 56 dp
+- Grande: 320 × 72 dp
+
+### Ícones
+- Ícone de lupa/widget circular: 72 × 72 dp (compacto) ou 80 × 80 dp (maior)
+- Ícones de atalhos: 48 × 48 dp
+- Ícones de ações internas: 48 × 48 dp
+
+### Conversão para pastas Android
+Use os recursos vetoriais (`VectorDrawable`) sempre que possível para ícones e formas. Para bitmaps rasterizados, a escala padrão é:
+- mdpi: 1×
+- hdpi: 1.5×
+- xhdpi: 2×
+- xxhdpi: 3×
+- xxxhdpi: 4×
+
+Exemplo: um recurso de 48 dp corresponde a 48, 72, 96, 144 e 192 px, respectivamente.
+
+## Instruções importantes para o Kiro
+1. Use estas imagens como **referência visual**, não como imagens finais para serem esticadas dentro do widget.
+2. Recrie barras, fundos, bordas, sombras e cantos com `Drawable`/`VectorDrawable` e `RemoteViews` compatíveis.
+3. Use ícones reais dos aplicativos instalados para atalhos; não recorte os logotipos desta prancha.
+4. Não use a textura quadriculada da prancha como fundo do widget.
+5. Respeite o redimensionamento real oferecido pelo launcher Motorola. As medidas são proporções/estados de design, não garantias de tamanho exato na tela inicial.
+6. As imagens recortadas deste pacote são referências visuais em PNG e não possuem transparência de produção.
+
+## Observação técnica
+Widgets Android baseados em `RemoteViews` têm limitações próprias. Transparência, gradientes, contornos e sombras podem ser implementados com drawables compatíveis. Desfoque real do wallpaper e animações contínuas não devem ser prometidos quando a API do widget/launcher não os suporta.

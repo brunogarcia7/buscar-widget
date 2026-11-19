@@ -33,7 +33,12 @@ class AppListAdapter(
     override fun onBindViewHolder(holder: AppViewHolder, position: Int) {
         val item = items[position]
         holder.name.text = item.label
-        holder.icon.setImageDrawable(item.icon)
+        if (item.icon != null) {
+            holder.icon.setImageDrawable(item.icon)
+        } else {
+            // Opção especial (busca do launcher): usa a lupa como ícone.
+            holder.icon.setImageResource(R.drawable.ic_search)
+        }
 
         val isSelected = item.packageName == selectedPackage
         holder.selected.visibility = if (isSelected) View.VISIBLE else View.INVISIBLE

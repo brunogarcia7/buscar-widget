@@ -9,6 +9,14 @@
     <string name="dock_label">Dock de vidro</string>
     <string name="dock_description">Faixa de vidro decorativa estilo iOS para colocar atrás dos ícones de apps.</string>
     <string name="error_app_not_found">App não encontrado. Escolha outro na lista.</string>
+    <string name="launcher_app_search">Buscar apps (launcher)</string>
+
+    <!-- AuraSearch 2.0 -->
+    <string name="widget_search_placeholder">Pesquisar\u2026</string>
+    <string name="voice_search">Busca por voz</string>
+    <string name="voice_prompt">Fale para pesquisar</string>
+    <string name="voice_unavailable">Busca por voz indisponível neste aparelho.</string>
+    <string name="profile_pure_white">Pure White</string>
 
     <!-- Tela de seleção de app -->
     <string name="picker_title">Escolha o app de busca</string>

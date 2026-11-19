@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layout AuraSearch 2.0 (referência: 01_Search_Bar_States / 04_Appearance_Profiles).
+    Estrutura: [lupa]  Pesquisar...        [divisória] [microfone]
+
+    - widget_search_area: lupa + texto, recebe o clique de BUSCA.
+    - widget_mic: microfone, recebe o clique de BUSCA POR VOZ (separado).
+    O provider troca o fundo (perfil), as cores e os ícones conforme o estilo.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:id="@+id/widget_pill"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/profile_pure_white"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="10dp">
+
+        <!-- Área de busca por texto: lupa + placeholder -->
+        <LinearLayout
+            android:id="@+id/widget_search_area"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/widget_icon"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginEnd="10dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_search_dark" />
+
+            <TextView
+                android:id="@+id/widget_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif"
+                android:maxLines="1"
+                android:text="@string/widget_search_placeholder"
+                android:textColor="#FF6B6B70"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- Divisória vertical (cor sólida: segura em RemoteViews) -->
+        <View
+            android:id="@+id/widget_divider"
+            android:layout_width="1dp"
+            android:layout_height="22dp"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp"
+            android:background="#33000000" />
+
+        <!-- Microfone (busca por voz) -->
+        <ImageView
+            android:id="@+id/widget_mic"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="4dp"
+            android:contentDescription="@string/voice_search"
+            android:src="@drawable/ic_mic_dark" />
+
+    </LinearLayout>
+
+</FrameLayout>

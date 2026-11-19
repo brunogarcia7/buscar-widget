@@ -25,8 +25,8 @@ class ThinPillWidgetProvider : AppWidgetProvider() {
 
             val style = SearchConfig.getWidgetStyle(context)
             views.setInt(R.id.widget_pill, "setBackgroundResource", style.background)
-            views.setImageViewResource(R.id.widget_icon, style.icon)
-            views.setTextColor(R.id.widget_label, style.contentColor)
+            views.setImageViewResource(R.id.widget_icon, style.searchIcon)
+            views.setTextColor(R.id.widget_label, style.placeholderColor)
 
             val trampoline = Intent(context, SearchTrampolineActivity::class.java).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

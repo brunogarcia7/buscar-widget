@@ -4,7 +4,6 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.graphics.PorterDuff
 import android.graphics.RenderEffect
 import android.graphics.Shader
 import android.os.Build
@@ -123,9 +122,11 @@ class AppPickerActivity : AppCompatActivity() {
         val label = chip.findViewById<TextView>(R.id.preview_label)
         val name = chip.findViewById<TextView>(R.id.style_name)
 
+        // Prévia fiel: fundo do perfil + lupa tingida + placeholder.
         pill.setBackgroundResource(style.background)
-        icon.setColorFilter(style.contentColor, PorterDuff.Mode.SRC_IN)
-        label.setTextColor(style.contentColor)
+        icon.setImageResource(style.searchIcon)
+        label.text = getString(R.string.widget_search_hint)
+        label.setTextColor(style.placeholderColor)
         name.setText(style.labelRes)
     }
 
