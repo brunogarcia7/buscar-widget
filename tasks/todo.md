@@ -95,6 +95,9 @@
 - Relatórios de testes e limitações atualizados
 - Atualização instala sobre versões anteriores
 **Verificação:**
-- [ ] `./gradlew testDebugUnitTest lintDebug assembleDebug assembleRelease`
-- [ ] `apksigner verify --print-certs`
-- [ ] instalação/atualização no Motorola Edge 30 Ultra
+- [x] target/compileSdk migrados para 35 (Android 15); minSdk 24 mantido
+- [x] edge-to-edge tratado por WindowInsets na AppPickerActivity
+- [x] R8 endurecido (GlassProfile + VoiceSearchActivity protegidos; validado no mapping)
+- [x] `./gradlew testDebugUnitTest lintDebug assembleDebug assembleRelease`
+- [x] `apksigner verify --print-certs` (SHA-256 igual à v1.3.0 → update por cima)
+- [ ] validar visualmente edge-to-edge no Motorola Edge 30 Ultra (requer dispositivo)
