@@ -18,6 +18,9 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
@@ -69,11 +72,38 @@ class AppPickerActivity : AppCompatActivity() {
             }
         }
 
+        applyWindowInsets()
         animationsEnabled = !isReduceMotionOn()
         applyBlur()
         setupProfilePicker()
         setupAppList()
         if (animationsEnabled) runEntranceAnimations()
+    }
+
+    /**
+     * No targetSdk 35 o edge-to-edge é forçado: a janela ocupa a área das
+     * barras de sistema. Somamos os insets ao padding de design do conteúdo
+     * para que título e botão "Aplicar" não fiquem sob a status/navigation bar.
+     * O fundo de vidro continua desenhando por trás das barras (intencional).
+     */
+    private fun applyWindowInsets() {
+        val content = findViewById<View>(R.id.content)
+        val baseTop = content.paddingTop
+        val baseBottom = content.paddingBottom
+        val baseLeft = content.paddingLeft
+        val baseRight = content.paddingRight
+        ViewCompat.setOnApplyWindowInsetsListener(content) { view, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            view.updatePadding(
+                left = baseLeft + bars.left,
+                top = baseTop + bars.top,
+                right = baseRight + bars.right,
+                bottom = baseBottom + bars.bottom
+            )
+            insets
+        }
     }
 
     private fun isReduceMotionOn(): Boolean =

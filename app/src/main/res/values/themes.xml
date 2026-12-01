@@ -9,9 +9,15 @@
         sistema transparentes para o fundo colorido/vidro aparecer por trás.
     -->
     <style name="Theme.BuscarWidget.Glass" parent="Theme.AppCompat.NoActionBar">
+        <!--
+            Edge-to-edge (padrão forçado no targetSdk 35): barras transparentes
+            e o fundo de vidro desenha por trás delas. Os insets são aplicados
+            em código (AppPickerActivity.applyWindowInsets). Não usar
+            windowTranslucentStatus: ele conflita com o modelo edge-to-edge e
+            distorce os insets reportados.
+        -->
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="android:windowTranslucentStatus">true</item>
         <item name="android:windowBackground">@drawable/bg_gradient_wallpaper</item>
         <!-- Transição de abrir/fechar estilo iOS (scale + fade). -->
         <item name="android:windowAnimationStyle">@style/WindowAnim.IOS</item>
