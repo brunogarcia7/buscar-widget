@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Perfil Silver Premium (Design Kit 04). Prateado metálico: gradiente vertical
+    claro no topo -> cinza médio embaixo, borda clara fina. Conteúdo escuro.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="#FFF7F8FA"
+        android:centerColor="#FFD7DBE2"
+        android:endColor="#FFB9BFC9"
+        android:type="linear" />
+    <corners android:radius="999dp" />
+    <stroke
+        android:width="1dp"
+        android:color="#66FFFFFF" />
+</shape>

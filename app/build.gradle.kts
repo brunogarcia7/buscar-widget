@@ -24,8 +24,8 @@ android {
         applicationId = "com.example.buscarwidget"
         minSdk = 24
         targetSdk = 34
-        versionCode = 7
-        versionName = "1.3.0"
+        versionCode = 8
+        versionName = "1.3.1"
     }
 
     signingConfigs {
@@ -73,4 +73,7 @@ dependencies {
     implementation("androidx.recyclerview:recyclerview:1.3.2")
     // Física de molas (spring) para feedback de toque estilo iOS.
     implementation("androidx.dynamicanimation:dynamicanimation:1.0.0")
+
+    // Teste de contrato dos layouts RemoteViews (evita widgets que não inflam).
+    testImplementation("junit:junit:4.13.2")
 }

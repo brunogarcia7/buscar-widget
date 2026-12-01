@@ -31,6 +31,9 @@ data class AppEntry(
  */
 object AppRepository {
 
+    /** Alvo especial: abre a gaveta de apps do launcher. */
+    const val LAUNCHER_APP_SEARCH = "__launcher_app_search__"
+
     /**
      * Apps de busca "especiais" (não são navegadores BROWSABLE, mas fazem
      * pesquisa). Incluídos por pacote sempre que estiverem instalados.
@@ -62,7 +65,7 @@ object AppRepository {
             resolved.putIfAbsent(pkg, match)
         }
 
-        return resolved.values
+        val apps = resolved.values
             .mapNotNull { info ->
                 val pkg = info.activityInfo?.packageName ?: return@mapNotNull null
                 AppEntry(
@@ -72,6 +75,13 @@ object AppRepository {
                 )
             }
             .sortedBy { it.label.lowercase() }
+
+        val launcherEntry = AppEntry(
+            label = context.getString(R.string.launcher_app_search),
+            packageName = LAUNCHER_APP_SEARCH,
+            icon = null
+        )
+        return listOf(launcherEntry) + apps
     }
 
     /**
@@ -88,6 +98,10 @@ object AppRepository {
      */
     fun buildSearchIntent(context: Context, packageName: String): Intent? {
         val pm = context.packageManager
+
+        if (packageName == LAUNCHER_APP_SEARCH) {
+            return buildLauncherSearchIntent(pm)
+        }
 
         // 1. Busca web focada no app escolhido (campo de busca em foco).
         //    Cobre navegadores (Chrome, Brave, Firefox...) e o app Google.
@@ -110,6 +124,57 @@ object AppRepository {
 
         // 4. Último recurso: só abre o app.
         return pm.getLaunchIntentForPackage(packageName)
+    }
+
+    /**
+     * Monta um Intent para PESQUISAR UM TEXTO (vindo da busca por voz) no app
+     * escolhido. Ao contrário de [buildSearchIntent], aqui já levamos a query.
+     *
+     * Ordem:
+     *   1. ACTION_WEB_SEARCH com a query, direcionado ao app (faz a busca).
+     *   2. ACTION_VIEW de uma URL de busca do Google no app escolhido.
+     *   3. ACTION_WEB_SEARCH genérico (qualquer app que resolva).
+     */
+    fun buildSearchIntentWithQuery(context: Context, packageName: String, query: String): Intent? {
+        val pm = context.packageManager
+        val text = query.trim()
+        if (text.isEmpty()) return buildSearchIntent(context, packageName)
+        if (packageName == LAUNCHER_APP_SEARCH) return buildLauncherSearchIntent(pm)
+
+        val webSearch = Intent(Intent.ACTION_WEB_SEARCH).apply {
+            setPackage(packageName)
+            putExtra(SearchManager.QUERY, text)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        if (queryActivities(pm, webSearch).isNotEmpty()) return webSearch
+
+        val view = Intent(Intent.ACTION_VIEW, Uri.parse(SearchQueryUrl.build(text))).apply {
+            setPackage(packageName)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        if (queryActivities(pm, view).isNotEmpty()) return view
+
+        val generic = Intent(Intent.ACTION_WEB_SEARCH).apply {
+            putExtra(SearchManager.QUERY, text)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        return generic.takeIf { it.resolveActivity(pm) != null }
+    }
+
+    /** Abre a gaveta de apps quando o launcher expõe ACTION_ALL_APPS. */
+    private fun buildLauncherSearchIntent(pm: PackageManager): Intent? {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val allApps = Intent(Intent.ACTION_ALL_APPS).apply {
+                addCategory(Intent.CATEGORY_DEFAULT)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            if (allApps.resolveActivity(pm) != null) return allApps
+        }
+
+        val assist = Intent(Intent.ACTION_ASSIST).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        return assist.takeIf { it.resolveActivity(pm) != null }
     }
 
     /** Converte uma intent com setPackage em intent EXPLÍCITA (classe exata). */

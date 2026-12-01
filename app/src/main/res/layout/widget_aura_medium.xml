@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    AuraSearch Pure White — estado MÉDIO (ref. 280x56 dp).
+    [lupa]  Pesquisar...        [divisória] [microfone]
+    Apenas classes aceitas por RemoteViews (FrameLayout, LinearLayout,
+    ImageView, TextView). A divisória é um ImageView, não um <View>.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:id="@+id/widget_pill"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/profile_pure_white"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="12dp">
+
+        <ImageView
+            android:id="@+id/widget_icon"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginEnd="10dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_search_dark" />
+
+        <TextView
+            android:id="@+id/widget_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif"
+            android:maxLines="1"
+            android:text="@string/widget_search_placeholder"
+            android:textColor="#FF6B6B70"
+            android:textSize="15sp" />
+
+        <ImageView
+            android:id="@+id/widget_divider"
+            android:layout_width="1dp"
+            android:layout_height="22dp"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/divider_dark" />
+
+        <ImageView
+            android:id="@+id/widget_mic"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="4dp"
+            android:contentDescription="@string/voice_search"
+            android:src="@drawable/ic_mic_dark" />
+
+    </LinearLayout>
+
+</FrameLayout>

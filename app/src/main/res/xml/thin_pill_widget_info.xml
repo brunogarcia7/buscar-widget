@@ -8,6 +8,8 @@
     android:initialLayout="@layout/widget_buscar_thin"
     android:previewLayout="@layout/widget_buscar_thin"
     android:previewImage="@mipmap/ic_launcher"
+    android:configure="com.example.buscarwidget.AppPickerActivity"
+    android:widgetFeatures="reconfigurable"
     android:minWidth="110dp"
     android:minHeight="30dp"
     android:minResizeWidth="80dp"

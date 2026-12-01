@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    AuraSearch — perfil Icon Only (Design Kit 02). Botão circular de vidro só
+    com a lupa. Clique inteiro abre a busca por texto. Apenas FrameLayout +
+    LinearLayout + ImageView (compatível com RemoteViews).
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:id="@+id/widget_pill"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:layout_gravity="center"
+        android:background="@drawable/profile_icon_only"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/widget_icon"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:contentDescription="@string/widget_search_hint"
+            android:src="@drawable/ic_search_dark" />
+
+    </LinearLayout>
+
+</FrameLayout>

@@ -8,11 +8,7 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.RemoteViews
 
-/**
- * Pílula "Buscar" FINA — igual à pílula normal, mas mais baixa (achatada), para
- * ficar discreta e rente à dock. Usa o mesmo estilo/visual e o mesmo trampolim
- * de clique da pílula padrão.
- */
+/** Provider legado da pílula fina, preservado para instalações existentes. */
 class ThinPillWidgetProvider : AppWidgetProvider() {
 
     override fun onUpdate(
@@ -20,26 +16,39 @@ class ThinPillWidgetProvider : AppWidgetProvider() {
         appWidgetManager: AppWidgetManager,
         appWidgetIds: IntArray
     ) {
-        for (appWidgetId in appWidgetIds) {
-            val views = RemoteViews(context.packageName, R.layout.widget_buscar_thin)
+        appWidgetIds.forEach { update(context, appWidgetManager, it) }
+    }
 
-            val style = SearchConfig.getWidgetStyle(context)
-            views.setInt(R.id.widget_pill, "setBackgroundResource", style.background)
-            views.setImageViewResource(R.id.widget_icon, style.icon)
-            views.setTextColor(R.id.widget_label, style.contentColor)
+    override fun onDeleted(context: Context, appWidgetIds: IntArray) {
+        val repository = WidgetConfigStore.repository(context)
+        appWidgetIds.forEach(repository::remove)
+    }
 
-            val trampoline = Intent(context, SearchTrampolineActivity::class.java).apply {
+    companion object {
+        internal fun update(
+            context: Context,
+            appWidgetManager: AppWidgetManager,
+            appWidgetId: Int
+        ) {
+            val style = WidgetConfigStore.repository(context).get(appWidgetId).style
+            val views = RemoteViews(context.packageName, R.layout.widget_buscar_thin).apply {
+                setInt(R.id.widget_pill, "setBackgroundResource", style.background)
+                setImageViewResource(R.id.widget_icon, style.icon)
+                setTextColor(R.id.widget_label, style.contentColor)
+            }
+
+            val launchIntent = Intent(context, SearchTrampolineActivity::class.java).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                data = Uri.parse("aurawidget://thin/$appWidgetId")
+                putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
+                data = Uri.parse("aurasearch://thin/$appWidgetId")
             }
             val pendingIntent = PendingIntent.getActivity(
                 context,
                 appWidgetId,
-                trampoline,
+                launchIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             views.setOnClickPendingIntent(R.id.widget_pill, pendingIntent)
-
             appWidgetManager.updateAppWidget(appWidgetId, views)
         }
     }

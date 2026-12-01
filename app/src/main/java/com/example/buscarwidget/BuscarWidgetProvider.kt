@@ -1,18 +1,16 @@
 package com.example.buscarwidget
 
-import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
-import android.content.Intent
-import android.widget.RemoteViews
+import android.os.Bundle
 
 /**
- * Provider do widget "Buscar".
+ * Provider do widget principal AuraSearch 2.0.
  *
- * O clique abre a [SearchTrampolineActivity] (lançamento de primeiro plano, sem
- * o bloqueio de Background Activity Launch do Android 10+), que então abre o
- * app escolhido direto na busca. O visual da pílula vem do [WidgetStyle].
+ * Renderiza o perfil Pure Glass da instância através do [GlassWidgetComposer],
+ * escolhendo o layout responsivo conforme o tamanho real. Reage a mudanças de
+ * tamanho e limpa a configuração ao remover a instância.
  */
 class BuscarWidgetProvider : AppWidgetProvider() {
 
@@ -21,37 +19,30 @@ class BuscarWidgetProvider : AppWidgetProvider() {
         appWidgetManager: AppWidgetManager,
         appWidgetIds: IntArray
     ) {
-        for (appWidgetId in appWidgetIds) {
-            updateWidget(context, appWidgetManager, appWidgetId)
-        }
+        appWidgetIds.forEach { update(context, appWidgetManager, it) }
     }
 
-    private fun updateWidget(
+    override fun onAppWidgetOptionsChanged(
         context: Context,
         appWidgetManager: AppWidgetManager,
-        appWidgetId: Int
+        appWidgetId: Int,
+        newOptions: Bundle
     ) {
-        val views = RemoteViews(context.packageName, R.layout.widget_buscar)
+        update(context, appWidgetManager, appWidgetId)
+    }
 
-        // Estilo visual escolhido pelo usuário.
-        val style = SearchConfig.getWidgetStyle(context)
-        views.setInt(R.id.widget_pill, "setBackgroundResource", style.background)
-        // Ícone JÁ TINGIDO (evita setColorFilter reflexivo, que é frágil).
-        views.setImageViewResource(R.id.widget_icon, style.icon)
-        views.setTextColor(R.id.widget_label, style.contentColor)
+    override fun onDeleted(context: Context, appWidgetIds: IntArray) {
+        val repository = WidgetConfigStore.repository(context)
+        appWidgetIds.forEach(repository::remove)
+    }
 
-        // Clique -> Activity trampolim (lançamento de primeiro plano).
-        val trampoline = Intent(context, SearchTrampolineActivity::class.java).apply {
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    companion object {
+        internal fun update(
+            context: Context,
+            appWidgetManager: AppWidgetManager,
+            appWidgetId: Int
+        ) {
+            GlassWidgetComposer.update(context, appWidgetManager, appWidgetId)
         }
-        val pendingIntent = PendingIntent.getActivity(
-            context,
-            0,
-            trampoline,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
-        views.setOnClickPendingIntent(R.id.widget_pill, pendingIntent)
-
-        appWidgetManager.updateAppWidget(appWidgetId, views)
     }
 }

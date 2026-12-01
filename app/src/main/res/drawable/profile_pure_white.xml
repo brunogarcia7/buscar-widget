@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Perfil Pure White (Design Kit 04_Appearance_Profiles).
+    Pílula branca quase opaca, cantos totalmente arredondados, leve gradiente
+    vertical (topo mais claro) e borda sutil. Usa apenas <shape>, compatível
+    com o host de RemoteViews.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="#FFFFFFFF"
+        android:endColor="#FFF2F3F5"
+        android:type="linear" />
+    <corners android:radius="999dp" />
+    <stroke
+        android:width="1dp"
+        android:color="#22000000" />
+</shape>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Perfil Frosted Glass (Design Kit 04). Pílula fosca acinzentada com uma borda
+    de "vidro iluminado": uma camada externa com gradiente azul->rosa e a pílula
+    por cima. RemoteViews não faz glow real; a borda gradiente aproxima o efeito.
+    Apenas <shape> em <layer-list> (sem insets de View) — compatível com o host.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Aro iluminado (gradiente azul -> rosa). -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <gradient
+                android:angle="0"
+                android:startColor="#FF4F8CFF"
+                android:centerColor="#FFC9D4FF"
+                android:endColor="#FFD98CFF"
+                android:type="linear" />
+        </shape>
+    </item>
+    <!-- Corpo fosco translúcido, recuado 2dp para revelar o aro. -->
+    <item
+        android:top="2dp"
+        android:bottom="2dp"
+        android:left="2dp"
+        android:right="2dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <gradient
+                android:angle="270"
+                android:startColor="#F0E9ECF2"
+                android:endColor="#F0C9CED6"
+                android:type="linear" />
+        </shape>
+    </item>
+</layer-list>

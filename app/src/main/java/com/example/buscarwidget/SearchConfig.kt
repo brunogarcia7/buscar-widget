@@ -24,6 +24,7 @@ object SearchConfig {
     private const val PREFS_NAME = "buscar_widget_prefs"
     private const val KEY_TARGET_PACKAGE = "target_package"
     private const val KEY_WIDGET_STYLE = "widget_style"
+    private const val KEY_GLASS_PROFILE = "glass_profile"
 
     /**
      * Retorna o pacote do app que o widget deve abrir: o escolhido pelo
@@ -54,6 +55,21 @@ object SearchConfig {
     /** Salva o estilo visual escolhido. */
     fun setWidgetStyle(context: Context, style: WidgetStyle) {
         prefs(context).edit().putString(KEY_WIDGET_STYLE, style.name).apply()
+    }
+
+    /**
+     * Perfil Pure Glass padrão global do widget principal AuraSearch 2.0.
+     *
+     * Enquanto o usuário não escolheu um perfil, retorna [GlassProfile.default]
+     * (Pure White). Instâncias individuais são resolvidas por
+     * [WidgetConfigRepository]; este padrão alimenta o fallback legado.
+     */
+    fun getProfile(context: Context): GlassProfile =
+        GlassProfile.fromStoredName(prefs(context).getString(KEY_GLASS_PROFILE, null))
+
+    /** Salva o perfil Pure Glass padrão global. */
+    fun setProfile(context: Context, profile: GlassProfile) {
+        prefs(context).edit().putString(KEY_GLASS_PROFILE, profile.name).apply()
     }
 
     private fun prefs(context: Context) =
