@@ -6,8 +6,6 @@
     <string name="widget_description">iOS-style search pill that opens the app you choose.</string>
     <string name="thin_widget_label">Search Pill (thin)</string>
     <string name="thin_widget_description">Low search pill, to sit flush against the dock.</string>
-    <string name="dock_label">Glass dock</string>
-    <string name="dock_description">Decorative iOS-style glass bar to place behind your app icons.</string>
     <string name="error_app_not_found">App not found. Pick another from the list.</string>
     <string name="launcher_app_search">Search apps (launcher)</string>
     <string name="widget_search_placeholder">Search\u2026</string>

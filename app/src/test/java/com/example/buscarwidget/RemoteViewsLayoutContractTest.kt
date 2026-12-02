@@ -18,7 +18,6 @@ class RemoteViewsLayoutContractTest {
     private val widgetLayouts = listOf(
         "widget_buscar.xml",
         "widget_buscar_thin.xml",
-        "widget_dock.xml",
         "widget_aura_compact.xml",
         "widget_aura_medium.xml",
         "widget_aura_large.xml",

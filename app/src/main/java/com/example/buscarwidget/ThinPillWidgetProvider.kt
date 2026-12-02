@@ -30,11 +30,20 @@ class ThinPillWidgetProvider : AppWidgetProvider() {
             appWidgetManager: AppWidgetManager,
             appWidgetId: Int
         ) {
-            val style = WidgetConfigStore.repository(context).get(appWidgetId).style
+            // A pílula fina agora segue o mesmo perfil Pure Glass do widget
+            // principal, escolhido na tela de configuração. Antes ela lia o
+            // WidgetStyle legado, que a Fase F deixou de gravar — por isso o
+            // visual ficava preso em um único estilo.
+            val profile = WidgetConfigStore.repository(context).get(appWidgetId).profile
             val views = RemoteViews(context.packageName, R.layout.widget_buscar_thin).apply {
-                setInt(R.id.widget_pill, "setBackgroundResource", style.background)
-                setImageViewResource(R.id.widget_icon, style.icon)
-                setTextColor(R.id.widget_label, style.contentColor)
+                setInt(R.id.widget_pill, "setBackgroundResource", profile.background)
+                setImageViewResource(R.id.widget_icon, profile.searchIcon)
+                setTextColor(R.id.widget_label, profile.placeholderColor)
+                // Icon Only: pílula vira só a lupa, sem o rótulo "Buscar".
+                setViewVisibility(
+                    R.id.widget_label,
+                    if (profile.showsText) android.view.View.VISIBLE else android.view.View.GONE
+                )
             }
 
             val launchIntent = Intent(context, SearchTrampolineActivity::class.java).apply {

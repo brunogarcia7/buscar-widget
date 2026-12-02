@@ -81,20 +81,7 @@
                 android:resource="@xml/buscar_widget_info" />
         </receiver>
 
-        <!-- Widget 2: dock de vidro (decorativo, sem ação). -->
-        <receiver
-            android:name=".DockWidgetProvider"
-            android:exported="true"
-            android:label="@string/dock_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/dock_widget_info" />
-        </receiver>
-
-        <!-- Widget 3: pílula "Buscar" FINA (baixa, rente à dock). -->
+        <!-- Widget 2: pílula "Buscar" FINA (baixa, rente à dock). -->
         <receiver
             android:name=".ThinPillWidgetProvider"
             android:exported="true"
