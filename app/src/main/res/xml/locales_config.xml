@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Idiomas suportados pelo AuraSearch. Habilita o seletor de idioma por app
+    nas Configurações do sistema (Android 13+). O português é o padrão/fallback
+    (res/values); en e es têm traduções próprias.
+-->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="pt-BR" />
+    <locale android:name="en" />
+    <locale android:name="es" />
+</locale-config>

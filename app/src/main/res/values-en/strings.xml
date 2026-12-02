@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Aura Search</string>
+    <string name="widget_search_hint">Search</string>
+    <string name="widget_label">Search Pill</string>
+    <string name="widget_description">iOS-style search pill that opens the app you choose.</string>
+    <string name="thin_widget_label">Search Pill (thin)</string>
+    <string name="thin_widget_description">Low search pill, to sit flush against the dock.</string>
+    <string name="dock_label">Glass dock</string>
+    <string name="dock_description">Decorative iOS-style glass bar to place behind your app icons.</string>
+    <string name="error_app_not_found">App not found. Pick another from the list.</string>
+    <string name="launcher_app_search">Search apps (launcher)</string>
+    <string name="widget_search_placeholder">Search\u2026</string>
+    <string name="voice_search">Voice search</string>
+    <string name="voice_prompt">Speak to search</string>
+    <string name="voice_unavailable">Voice search is not available on this device.</string>
+
+    <!-- App picker screen -->
+    <string name="picker_title">Choose your search app</string>
+    <string name="picker_subtitle">Tap an app to open it when you use the widget. You can change this anytime.</string>
+    <string name="picker_empty">No browser or search app found on this device.</string>
+    <string name="picker_selected">Selected</string>
+    <string name="picker_saved">App set: %1$s</string>
+
+    <!-- Widget visual style section -->
+    <string name="section_style">Widget style</string>
+    <string name="section_app">Search app</string>
+    <string name="style_saved">Style applied</string>
+    <string name="configure_widget">Add widget</string>
+    <string name="configure_widget_saved">Widget configured</string>
+    <string name="style_glass_light">Light glass</string>
+    <string name="style_glass_dark">Dark glass</string>
+    <string name="style_frosted">Frosted (blur)</string>
+    <string name="style_solid_light">Solid light</string>
+</resources>
