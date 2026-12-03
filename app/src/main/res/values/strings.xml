@@ -17,6 +17,8 @@
     <string name="profile_frosted_glass" translatable="false">Frosted Glass</string>
     <string name="profile_silver_premium" translatable="false">Silver Premium</string>
     <string name="profile_icon_only" translatable="false">Icon Only</string>
+    <string name="profile_glass_light">Vidro Claro</string>
+    <string name="profile_glass_dark">Vidro Escuro</string>
 
     <!-- Tela de seleção de app -->
     <string name="picker_title">Escolha o app de busca</string>

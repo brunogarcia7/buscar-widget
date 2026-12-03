@@ -13,6 +13,9 @@
     <string name="voice_prompt">Habla para buscar</string>
     <string name="voice_unavailable">La búsqueda por voz no está disponible en este dispositivo.</string>
 
+    <string name="profile_glass_light">Cristal Claro</string>
+    <string name="profile_glass_dark">Cristal Oscuro</string>
+
     <!-- Pantalla de selección de app -->
     <string name="picker_title">Elige tu app de búsqueda</string>
     <string name="picker_subtitle">Toca una app para abrirla al usar el widget. Puedes cambiarla cuando quieras.</string>

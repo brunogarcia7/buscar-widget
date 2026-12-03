@@ -13,6 +13,9 @@
     <string name="voice_prompt">Speak to search</string>
     <string name="voice_unavailable">Voice search is not available on this device.</string>
 
+    <string name="profile_glass_light">Clear Glass</string>
+    <string name="profile_glass_dark">Dark Glass</string>
+
     <!-- App picker screen -->
     <string name="picker_title">Choose your search app</string>
     <string name="picker_subtitle">Tap an app to open it when you use the widget. You can change this anytime.</string>

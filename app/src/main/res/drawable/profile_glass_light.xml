@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Perfil Vidro Claro (translúcido). Branco com baixa opacidade para deixar o
+    wallpaper aparecer por trás, com uma borda clara para não sumir sobre fundos
+    claros. Sem blur real (o launcher não garante blur atrás do widget); a
+    translucidez vem do alpha. Apenas <shape>, compatível com RemoteViews.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="#73FFFFFF"
+        android:endColor="#59FFFFFF"
+        android:type="linear" />
+    <corners android:radius="999dp" />
+    <stroke
+        android:width="1dp"
+        android:color="#59FFFFFF" />
+</shape>

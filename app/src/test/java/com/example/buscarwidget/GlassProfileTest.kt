@@ -5,7 +5,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Contrato dos quatro perfis Pure Glass do widget principal. */
+/** Contrato dos perfis Pure Glass do widget principal. */
 class GlassProfileTest {
 
     @Test
@@ -31,6 +31,8 @@ class GlassProfileTest {
         assertTrue(GlassProfile.PURE_WHITE.showsText)
         assertTrue(GlassProfile.FROSTED_GLASS.showsText)
         assertTrue(GlassProfile.SILVER_PREMIUM.showsText)
+        assertTrue(GlassProfile.GLASS_LIGHT.showsText)
+        assertTrue(GlassProfile.GLASS_DARK.showsText)
     }
 
     @Test
@@ -39,12 +41,14 @@ class GlassProfileTest {
     }
 
     @Test
-    fun `all four pure glass profiles are available`() {
+    fun `all pure glass profiles are available in order`() {
         assertEquals(
             listOf(
                 GlassProfile.PURE_WHITE,
                 GlassProfile.FROSTED_GLASS,
                 GlassProfile.SILVER_PREMIUM,
+                GlassProfile.GLASS_LIGHT,
+                GlassProfile.GLASS_DARK,
                 GlassProfile.ICON_ONLY
             ),
             GlassProfile.ordered()

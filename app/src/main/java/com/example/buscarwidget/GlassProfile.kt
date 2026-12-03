@@ -57,6 +57,26 @@ enum class GlassProfile(
         placeholderColor = 0xFF4A4D54.toInt()
     ),
 
+    /** Vidro claro translúcido: deixa o wallpaper aparecer; conteúdo escuro. */
+    GLASS_LIGHT(
+        labelRes = R.string.profile_glass_light,
+        background = R.drawable.profile_glass_light,
+        searchIcon = R.drawable.ic_search_dark,
+        micIcon = R.drawable.ic_mic_dark,
+        dividerDrawable = R.drawable.divider_dark,
+        placeholderColor = 0xFF1C1C1E.toInt()
+    ),
+
+    /** Vidro escuro/fumê translúcido: wallpaper por trás; conteúdo claro. */
+    GLASS_DARK(
+        labelRes = R.string.profile_glass_dark,
+        background = R.drawable.profile_glass_dark,
+        searchIcon = R.drawable.ic_search_light,
+        micIcon = R.drawable.ic_mic_light,
+        dividerDrawable = R.drawable.divider_light,
+        placeholderColor = 0xFFF2F2F7.toInt()
+    ),
+
     /** Botão circular de vidro; somente a lupa. */
     ICON_ONLY(
         labelRes = R.string.profile_icon_only,
