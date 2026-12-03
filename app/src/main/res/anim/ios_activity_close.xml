@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Saída da Activity estilo iOS: encolhe levemente + fade out. -->
+<!--
+    Saída da tela anterior (o launcher) ao abrir a busca: fade out rápido.
+    Mantida curta para não competir com a entrada e dar sensação ágil.
+-->
 <set xmlns:android="http://schemas.android.com/apk/res/android"
-    android:interpolator="@android:interpolator/accelerate_quint"
-    android:duration="260">
-    <scale
-        android:fromXScale="1.0"
-        android:fromYScale="1.0"
-        android:toXScale="0.94"
-        android:toYScale="0.94"
-        android:pivotX="50%"
-        android:pivotY="50%" />
+    android:interpolator="@android:interpolator/fast_out_linear_in"
+    android:duration="160">
     <alpha
         android:fromAlpha="1.0"
-        android:toAlpha="0.0" />
+        android:toAlpha="0.85" />
 </set>

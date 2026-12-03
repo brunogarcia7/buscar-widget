@@ -37,7 +37,14 @@
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowNoTitle">true</item>
+        <!--
+            A trampolim é um encaminhador invisível: nenhuma animação própria e
+            nenhum preview/splash. Assim o usuário vê UMA única transição suave
+            (a do app de busca), em vez de duas encadeadas que pesavam a abertura.
+        -->
         <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowDisablePreview">true</item>
         <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowContentTransitions">false</item>
     </style>
 </resources>

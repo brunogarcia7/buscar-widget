@@ -35,7 +35,12 @@ class SearchTrampolineActivity : AppCompatActivity() {
 
         if (searchIntent != null) {
             searchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            if (runCatching { startActivity(searchIntent, options) }.isSuccess) return
+            if (runCatching { startActivity(searchIntent, options) }.isSuccess) {
+                // Garante a transição curta mesmo em launchers que ignoram o
+                // bundle de ActivityOptions.
+                applyOpenTransition()
+                return
+            }
         }
 
         Toast.makeText(this, R.string.error_app_not_found, Toast.LENGTH_SHORT).show()
@@ -45,6 +50,14 @@ class SearchTrampolineActivity : AppCompatActivity() {
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 options
             )
+            applyOpenTransition()
         }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun applyOpenTransition() {
+        // overridePendingTransition é a forma compatível (API 24+) de forçar a
+        // animação de abertura; o equivalente novo só chega na API 34.
+        overridePendingTransition(R.anim.ios_activity_open, R.anim.ios_activity_close)
     }
 }
