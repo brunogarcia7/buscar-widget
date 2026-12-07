@@ -41,6 +41,12 @@
         <!-- Apps de busca especiais por pacote, para sempre aparecerem. -->
         <package android:name="com.google.android.googlequicksearchbox" />
         <package android:name="rk.android.app.pixelsearch" />
+        <!-- Alvos extras: YouTube, YouTube Music, Gemini, ChatGPT, Claude. -->
+        <package android:name="com.google.android.youtube" />
+        <package android:name="com.google.android.apps.youtube.music" />
+        <package android:name="com.google.android.apps.bard" />
+        <package android:name="com.openai.chatgpt" />
+        <package android:name="com.anthropic.claude" />
     </queries>
 
     <application

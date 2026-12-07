@@ -41,7 +41,7 @@ object AppRepository {
     private val EXTRA_SEARCH_PACKAGES = listOf(
         "com.google.android.googlequicksearchbox", // app Google (nativo)
         "rk.android.app.pixelsearch"               // Pixel Search
-    )
+    ) + SearchTargets.packages()                   // YouTube, YT Music, Gemini, ChatGPT, Claude
 
     fun getSearchCapableApps(context: Context): List<AppEntry> {
         val pm = context.packageManager
@@ -103,6 +103,20 @@ object AppRepository {
             return buildLauncherSearchIntent(pm)
         }
 
+        // 0. Alvos especiais (YouTube, YT Music, Gemini, ChatGPT, Claude).
+        SearchTargets.forPackage(packageName)?.let { target ->
+            // YouTube / YT Music: abrem na guia de busca via deep link web.
+            target.openSearchUrl()?.let { url ->
+                val view = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                    setPackage(packageName)
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                if (queryActivities(pm, view).isNotEmpty()) return view
+            }
+            // Conversacionais ou deep link indisponível: abre o app.
+            return pm.getLaunchIntentForPackage(packageName)
+        }
+
         // 1. Busca web focada no app escolhido (campo de busca em foco).
         //    Cobre navegadores (Chrome, Brave, Firefox...) e o app Google.
         //    query vazia = abre a tela de busca sem disparar resultados.
@@ -140,6 +154,19 @@ object AppRepository {
         val text = query.trim()
         if (text.isEmpty()) return buildSearchIntent(context, packageName)
         if (packageName == LAUNCHER_APP_SEARCH) return buildLauncherSearchIntent(pm)
+
+        // Alvos especiais: YouTube/YT Music buscam a query via deep link; os
+        // conversacionais (sem busca por URL) apenas abrem o app.
+        SearchTargets.forPackage(packageName)?.let { target ->
+            target.searchUrlFor(text)?.let { url ->
+                val view = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                    setPackage(packageName)
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                if (queryActivities(pm, view).isNotEmpty()) return view
+            }
+            return pm.getLaunchIntentForPackage(packageName)
+        }
 
         val webSearch = Intent(Intent.ACTION_WEB_SEARCH).apply {
             setPackage(packageName)
